@@ -1,0 +1,8 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Operations{% endblock %} | Sellonx</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/sellonx2.css' %}"></head><body>
+{% include "partials/_navbar.html" %}
+<div class="app">{% include "partials/_sidebar.html" %}
+<main>{% include "partials/_alerts.html" %}{% block content %}{% endblock %}</main></div></body></html>

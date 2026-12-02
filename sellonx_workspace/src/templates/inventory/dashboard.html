@@ -1,0 +1,7 @@
+{% extends "layouts/base_app.html" %}
+{% block content %}<h1>Inventory</h1>
+{% if low %}<div class="alert error"><strong>Low stock:</strong> {% for p,s in low %}{{ p.sku }} ({{ s }}){% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+<h3>Record stock movement</h3><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Save</button></form>
+<h3>Stock levels</h3><table><tr><th>SKU</th><th>Product</th><th>On hand</th><th>Threshold</th></tr>
+{% for p,s in rows %}<tr><td>{{ p.sku }}</td><td>{{ p.name }}</td><td {% if s <= p.low_stock_threshold %}class="low"{% endif %}>{{ s }}</td><td>{{ p.low_stock_threshold }}</td></tr>{% endfor %}</table>
+<h3>Recent ledger</h3><table>{% for m in movements %}<tr><td>{{ m.created|date:"d M H:i" }}</td><td>{{ m.product.sku }}</td><td>{{ m.get_kind_display }}</td><td>{{ m.quantity }}</td><td>{{ m.reference }}</td></tr>{% endfor %}</table>{% endblock %}

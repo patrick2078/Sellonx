@@ -1,0 +1,21 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ site.company_name|default:"Sellonx" }} | Handmade in Nepal{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/sellonx2.css' %}"></head><body>
+{% include "partials/_navbar.html" %}
+<div class="wrap">{% include "partials/_alerts.html" %}</div>
+{% block hero %}{% endblock %}
+<div class="wrap">{% block content %}{% endblock %}</div>
+{% include "partials/_footer.html" %}
+<div id="lb" class="lb"><img id="lbimg" alt=""><a id="lblink" target="_blank" rel="noopener">Open image in new tab</a></div>
+<script>
+document.addEventListener("click",function(e){
+  var lb=document.getElementById("lb");
+  var i=e.target.closest("#mainimg");
+  if(i){var s=i.currentSrc||i.src;document.getElementById("lbimg").src=s;document.getElementById("lblink").href=s;lb.classList.add("on");return;}
+  if(lb.classList.contains("on")&&e.target.id!=="lblink"){lb.classList.remove("on");}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("lb").classList.remove("on");}});
+</script></body></html>

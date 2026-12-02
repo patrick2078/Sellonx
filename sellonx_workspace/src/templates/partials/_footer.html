@@ -1,0 +1,11 @@
+{% load static %}
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div><img class="logo" src="{% static 'branding/logo_nav.png' %}" alt="" style="background:#fff;padding:6px 10px;border-radius:8px;height:44px">
+      <p>{{ site.tagline }}</p><p>Twenty years of Nepali handicraft, exported direct to wholesale buyers.</p></div>
+    <div><h4>Shop</h4><a href="{% url 'catalog:list' %}">All products</a>{% for c in nav_categories|slice:":5" %}<a href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}</div>
+    <div><h4>Company</h4><a href="{% url 'core:page' 'story' %}">Our story</a><a href="{% url 'core:page' 'terms' %}">Terms &amp; Conditions</a><a href="{% url 'core:page' 'returns' %}">Return Policy</a><a href="{% url 'core:page' 'security' %}">Information Security</a></div>
+    <div><h4>Contact</h4><p>{{ site.address|linebreaksbr }}<br>{{ site.email }}<br>{{ site.phone }}</p></div>
+  </div>
+  <div class="fbar">&copy; {% now "Y" %} {{ site.company_name }}. All rights reserved. Exporting to DE &middot; US &middot; FR &middot; AU &middot; UK &middot; CN &middot; TH</div>
+</div></footer>

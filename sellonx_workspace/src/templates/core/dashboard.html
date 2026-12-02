@@ -1,0 +1,25 @@
+{% extends "layouts/base_app.html" %}
+{% block content %}
+<h1>Operations dashboard</h1>
+<div class="kpis">
+  <div class="kpi"><span>This month&rsquo;s sales</span><b>${{ month_sales }}</b><small>{{ month_orders }} order{{ month_orders|pluralize }}</small></div>
+  <div class="kpi"><span>All-time sales</span><b>${{ all_sales }}</b><small>excl. cancelled</small></div>
+  <div class="kpi"><span>Unpaid invoices</span><b>${{ unpaid }}</b><small>to collect</small></div>
+  <div class="kpi {% if low %}warn{% endif %}"><span>Low-stock products</span><b>{{ low|length }}</b><small>at or below threshold</small></div>
+</div>
+<div class="dash">
+  <section><h3>Orders by status</h3><table>{% for label, n in status_rows %}<tr><td>{{ label }}</td><td><b>{{ n }}</b></td></tr>{% endfor %}</table></section>
+  <section><h3>Low stock</h3>
+    {% if low %}<table><tr><th>SKU</th><th>Product</th><th>On hand</th></tr>{% for p, s in low %}<tr><td>{{ p.sku }}</td><td>{{ p.name }}</td><td class="low">{{ s }}</td></tr>{% endfor %}</table>
+    <a href="{% url 'inventory:dashboard' %}">Record stock in &rarr;</a>{% else %}<p class="muted">All products are above their threshold.</p>{% endif %}</section>
+  <section><h3>Top sellers</h3><table><tr><th>Product</th><th>Units</th><th>Revenue</th></tr>
+    {% for t in top %}<tr><td>{{ t.sku }} {{ t.name }}</td><td>{{ t.units }}</td><td>${{ t.revenue }}</td></tr>{% empty %}<tr><td colspan="3" class="muted">No sales yet.</td></tr>{% endfor %}</table></section>
+  <section><h3>Sales by country</h3><table><tr><th>Country</th><th>Orders</th><th>Total</th></tr>
+    {% for c in by_country %}<tr><td>{{ c.name }}</td><td>{{ c.n }}</td><td>${{ c.total }}</td></tr>{% empty %}<tr><td colspan="3" class="muted">No orders yet.</td></tr>{% endfor %}</table></section>
+</div>
+<h3>Recent orders</h3>
+<table><tr><th>No.</th><th>Buyer</th><th>Total</th><th>Status</th><th>Invoice</th></tr>
+{% for o in recent %}<tr><td>{{ o.number }}</td><td>{{ o.user.company_name|default:o.user.username }}</td><td>${{ o.total }}</td><td>{{ o.get_status_display }}</td>
+<td>{% if o.invoice %}<a href="{% url 'billing:invoice' o.invoice.pk %}">{{ o.invoice.number }}</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="muted">No orders yet.</td></tr>{% endfor %}</table>
+<a href="{% url 'orders:manage' %}">All orders &rarr;</a>
+{% endblock %}

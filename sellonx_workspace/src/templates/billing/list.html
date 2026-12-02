@@ -1,0 +1,3 @@
+{% extends "layouts/base_app.html" %}
+{% block content %}<h1>Invoices</h1><table><tr><th>No.</th><th>Order</th><th>Date</th><th>Total</th><th>Paid</th></tr>
+{% for i in invoices %}<tr><td><a href="{% url 'billing:invoice' i.pk %}">{{ i.number }}</a></td><td>{{ i.order.number }}</td><td>{{ i.issued|date:"d M Y" }}</td><td>${{ i.order.total }}</td><td>{{ i.is_paid|yesno:"Yes,No" }}</td></tr>{% endfor %}</table>{% endblock %}

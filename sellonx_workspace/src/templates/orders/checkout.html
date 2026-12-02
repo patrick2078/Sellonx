@@ -1,0 +1,4 @@
+{% extends "layouts/base_public.html" %}
+{% block content %}<h1>International checkout</h1>
+<p class="muted">Freight is calculated by weight: Air ${{ rates.AIR }}/kg, Sea ${{ rates.SEA }}/kg. Goods subtotal: ${{ subtotal }}.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Place order &amp; generate invoice</button></form>{% endblock %}

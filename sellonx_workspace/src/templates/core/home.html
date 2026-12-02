@@ -1,0 +1,54 @@
+{% extends "layouts/base_public.html" %}
+{% block hero %}
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Handmade in Nepal &middot; 20 years of craft</span>
+    <h1>Authentic craftsmanship, shipped worldwide.</h1>
+    <p class="lead">Every piece is shaped by Nepali artisans using techniques passed down through generations, now available direct to wholesale buyers across the globe.</p>
+    <a class="btn" href="{% url 'catalog:list' %}">Explore the collection</a>
+    <a class="btn ghost" href="{% url 'accounts:register' %}">Become a wholesale buyer</a>
+  </div>
+  {% if hero %}<div class="collage">{% for h in hero %}<img src="{{ h.image.url }}" alt="{{ h.alt|default:h.product.name }}">{% endfor %}</div>
+  {% else %}<div class="panel"><h3>Why buyers choose Sellonx</h3><ul>
+    <li>Genuine handmade products from Nepal</li><li>Clear minimum order quantities</li>
+    <li>Air or Sea freight to your door</li><li>Commercial invoice generated instantly</li></ul></div>{% endif %}
+</div></section>
+<section class="strip"><div class="wrap strip-grid">
+  <div><b>20+ years of craft</b><span>Trusted manufacturer</span></div>
+  <div><b>7 export markets</b><span>DE &middot; US &middot; FR &middot; AU &middot; UK &middot; CN &middot; TH</span></div>
+  <div><b>Air &amp; Sea freight</b><span>Tracked international delivery</span></div>
+  <div><b>USD pricing</b><span>Commercial invoice included</span></div>
+</div></section>
+{% endblock %}
+{% block content %}
+{% if tiles %}<section class="section"><span class="eyebrow">Collections</span><h2>Shop by category</h2>
+<div class="tiles">{% for t in tiles %}<a class="tile" href="{{ t.c.get_absolute_url }}">{% if t.img %}<img src="{{ t.img.image.url }}" alt="{{ t.c.name }}">{% endif %}<span>{{ t.c.name }}</span></a>{% endfor %}</div></section>{% endif %}
+
+<section class="section"><div class="section-head"><div><span class="eyebrow">Just in</span><h2>New arrivals</h2></div><a href="{% url 'catalog:list' %}">View all &rarr;</a></div>
+<div class="grid">{% for p in featured %}{% include "catalog/_card.html" %}{% empty %}<p class="muted">Our catalog is being prepared. Please check back soon.</p>{% endfor %}</div></section>
+
+<section class="section"><span class="eyebrow">How it works</span><h2>Ordering from Sellonx</h2>
+<div class="steps">
+<div><b>1</b><h3>Browse</h3><p>Pick products. Each shows its minimum order quantity.</p></div>
+<div><b>2</b><h3>Add to cart</h3><p>Order at or above the minimum, in the quantity you need.</p></div>
+<div><b>3</b><h3>Register</h3><p>Create a free buyer account, or log in, at checkout.</p></div>
+<div><b>4</b><h3>Checkout</h3><p>Enter your address, choose Air or Sea freight and a payment mode.</p></div>
+<div><b>5</b><h3>Invoice &amp; tracking</h3><p>Get your commercial invoice instantly and track your order.</p></div>
+</div></section>
+<section class="section"><span class="eyebrow">The Sellonx promise</span><h2>Built for international buyers</h2>
+<div class="why">
+  <div><h3>Artisan made</h3><p>Handcrafted by skilled Nepali producers, each piece carries real craftsmanship.</p></div>
+  <div><h3>Wholesale ready</h3><p>Clear minimum order quantities and USD export pricing, no surprises.</p></div>
+  <div><h3>Export handled</h3><p>Choose Air or Sea freight and receive your commercial invoice instantly.</p></div>
+</div></section>
+
+<section class="section"><div class="story">
+  <div><span class="eyebrow">Our story</span><h2>Made by hand, with heart.</h2><p>{{ site.brand_story|truncatewords:60 }}</p><a class="btn" href="{% url 'core:page' 'story' %}">Read our story</a></div>
+  <div><span class="eyebrow">We export to</span><h3>Buyers around the world</h3>
+  <div class="pills"><span>Germany</span><span>USA</span><span>France</span><span>Australia</span><span>United Kingdom</span><span>China</span><span>Thailand</span></div></div>
+</div></section>
+
+<section class="section"><div class="cta"><h2>Ready to stock authentic Nepali craft?</h2>
+<p>Create a buyer account to order, choose your freight and receive your commercial invoice instantly.</p>
+<a class="btn" href="{% url 'accounts:register' %}">Register as a buyer</a></div></section>
+{% endblock %}

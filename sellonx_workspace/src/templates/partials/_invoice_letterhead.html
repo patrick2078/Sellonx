@@ -1,0 +1,5 @@
+{% load static %}
+<div class="letter"><img class="logo" src="{% static 'branding/logo_nav.png' %}" alt="">
+  <h2 style="margin:4px 0">{{ site.company_name }}</h2>
+  <div class="muted">{{ site.address|linebreaksbr }}<br>{{ site.email }} {{ site.phone }}{% if site.pan_vat_no %} &middot; PAN/VAT {{ site.pan_vat_no }}{% endif %}</div>
+</div>

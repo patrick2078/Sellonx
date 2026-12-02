@@ -1,0 +1,20 @@
+{% load static %}
+<div class="topbar"><span>Direct from Nepal &middot; Wholesale export to Germany, USA, France, Australia, UK, China &amp; Thailand</span>
+  <form method="post" action="{% url 'core:currency' %}">{% csrf_token %}<select name="code" onchange="this.form.submit()" title="Display currency">{% for c in currencies %}<option value="{{ c }}" {% if c == currency %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></form></div>
+<header class="head"><div class="wrap head-main">
+  <a href="{% url 'core:home' %}"><img class="logo" src="{% static 'branding/logo_nav.png' %}" alt="{{ site.company_name|default:'Sellonx' }}"></a>
+  <form class="search" method="get" action="{% url 'catalog:list' %}"><input name="q" placeholder="Search handmade products..." value="{{ request.GET.q }}"><button>Search</button></form>
+  <div class="acct">
+    {% if user.is_authenticated %}
+      {% if user.is_staff %}<a href="{% url 'core:dashboard' %}">Operations</a>{% endif %}
+      <a href="{% url 'orders:mine' %}">My orders</a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="link">Logout ({{ user.username }})</button></form>
+    {% else %}<a href="{% url 'accounts:login' %}">Login</a><a href="{% url 'accounts:register' %}">Register</a>{% endif %}
+    <a class="cartlink" href="{% url 'orders:cart' %}">Cart ({{ cart_count }})</a>
+  </div></div>
+  <div class="catnav"><div class="wrap">
+    <a href="{% url 'catalog:list' %}">All products</a>
+    {% for c in nav_categories %}<a href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endfor %}
+    <a href="{% url 'core:page' 'story' %}">Our story</a>
+  </div></div>
+</header>

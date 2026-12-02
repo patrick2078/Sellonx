@@ -1,0 +1,12 @@
+{% extends "layouts/base_public.html" %}
+{% block title %}Invoice {{ inv.number }}{% endblock %}
+{% block content %}{% include "partials/_invoice_letterhead.html" %}
+<h1>Commercial Invoice {{ inv.number }}</h1>
+<p>Date: {{ inv.issued|date:"d M Y" }} &middot; Order {{ o.number }}<br>
+Shipping: {{ o.get_shipping_method_display }} &middot; Payment: {{ o.get_payment_mode_display }}</p>
+<p><strong>Bill / Ship to:</strong><br>{{ o.full_name }} {{ o.company }}<br>{{ o.line1 }} {{ o.line2 }}<br>{{ o.city }} {{ o.state }} {{ o.postal_code }}<br>{{ o.get_country_display }} &middot; {{ o.phone }}</p>
+<table><tr><th>SKU</th><th>Description</th><th>Qty</th><th>Unit (USD)</th><th>Total</th></tr>
+{% for i in o.items.all %}<tr><td>{{ i.sku }}</td><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price }}</td><td>{{ i.line_total }}</td></tr>{% endfor %}</table>
+<p class="right">Subtotal: ${{ o.subtotal }}<br>Freight: ${{ o.shipping_cost }}<br><strong>Total: ${{ o.total }} USD</strong></p>
+{% if site.bank_details %}<p><strong>Bank details</strong><br>{{ site.bank_details|linebreaksbr }}</p>{% endif %}
+<button class="btn noprint" onclick="window.print()">Print / Save as PDF</button>{% endblock %}

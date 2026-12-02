@@ -1,0 +1,36 @@
+{% extends "layouts/base_public.html" %}
+{% load money %}
+{% block title %}{{ p.name }} | Sellonx{% endblock %}
+{% block content %}
+<p class="muted" style="margin-top:22px"><a href="{% url 'catalog:list' %}">Catalog</a> / <a href="{{ p.category.get_absolute_url }}">{{ p.category.name }}</a> / {{ p.name }}</p>
+<div class="detail">
+  <div class="gallery">
+    {% with first=p.images.first %}{% if first %}<img id="mainimg" src="{{ first.image.url }}" alt="{{ p.name }}">{% else %}<div class="ph">No image</div>{% endif %}{% endwith %}
+    <div class="thumbs">{% for i in p.images.all %}<img src="{{ i.image.url }}" alt="" onclick="document.getElementById('mainimg').src=this.src">{% endfor %}</div>
+  </div>
+  <div>
+    <span class="eyebrow">SKU {{ p.sku }}</span>
+    <h1 style="font-size:2.6rem">{{ p.name }}</h1>
+    {% if p.avg_rating %}<div class="stars">&#9733; {{ p.avg_rating|floatformat:1 }} <span class="muted">({{ p.reviews.count }} review{{ p.reviews.count|pluralize }})</span></div>{% endif %}
+    <div class="price">{% money p.price_usd %} <small>per unit, wholesale</small></div>
+    {% if in_stock >= p.moq %}<span class="badge ok">In stock</span>{% else %}<span class="badge no">Out of stock</span>{% endif %}
+    <ul class="specs">
+      <li>Minimum order: <b>{{ p.moq }}</b> units</li>
+      <li>Unit weight: {{ p.weight_kg }} kg</li>
+      <li>Category: {{ p.category.name }}</li>
+      <li>Ships by Air or Sea freight, invoiced in USD</li>
+    </ul>
+    {{ p.description|linebreaks }}
+    {% if in_stock >= p.moq %}
+    <form method="post" action="{% url 'orders:cart_add' p.pk %}">{% csrf_token %}
+      <input type="number" name="qty" min="{{ p.moq }}" max="{{ in_stock }}" value="{{ p.moq }}" style="width:120px"> <button class="btn">Add to cart</button> <button class="btn ghost" name="buy" value="1">Buy now</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<section class="section"><h2>Customer reviews</h2>
+{% for r in p.reviews.all %}<p><b>&#9733; {{ r.rating }}/5</b> &middot; {{ r.user.company_name|default:r.user.username }}<br>{{ r.comment }}</p>{% empty %}<p class="muted">No reviews yet.</p>{% endfor %}
+{% if user.is_authenticated %}<form method="post" action="{% url 'catalog:review' p.slug %}">{% csrf_token %}{{ form.as_p }}<button class="btn">Submit review</button></form>{% else %}<p><a href="{% url 'accounts:login' %}">Log in</a> to leave a review.</p>{% endif %}</section>
+
+{% if related %}<section class="section"><h2>You may also like</h2><div class="grid">{% for p in related %}{% include "catalog/_card.html" %}{% endfor %}</div></section>{% endif %}
+{% endblock %}

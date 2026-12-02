@@ -1,0 +1,9 @@
+{% extends "layouts/base_app.html" %}
+{% block content %}<h1>All orders</h1>
+<table><tr><th>No.</th><th>Buyer</th><th>Country</th><th>Ship</th><th>Pay</th><th>Total (USD)</th><th>Status</th><th>Invoice</th></tr>
+{% for o in orders %}<tr><td>{{ o.number }}</td><td>{{ o.user.company_name|default:o.user.username }}</td><td>{{ o.get_country_display }}</td>
+<td>{{ o.get_shipping_method_display }}</td><td>{{ o.get_payment_mode_display }}</td><td>${{ o.total }}</td>
+<td><form method="post" action="{% url 'orders:status' o.pk %}">{% csrf_token %}<select name="status" onchange="this.form.submit()" style="width:auto">{% for v,l in o.STATUS %}<option value="{{ v }}" {% if v == o.status %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form></td>
+<td>{% if o.invoice %}<a href="{% url 'billing:invoice' o.invoice.pk %}">{{ o.invoice.number }}</a>
+<form method="post" action="{% url 'orders:paid' o.pk %}" style="display:inline">{% csrf_token %}<button class="btn" style="padding:3px 12px">{% if o.invoice.is_paid %}Paid &#10003;{% else %}Mark paid{% endif %}</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="8">No orders yet.</td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "layouts/base_public.html" %}
+{% load money %}
+{% block content %}<h1 style="margin-top:28px">Your cart</h1>
+{% if not user.is_authenticated and items %}<div class="alert">You will be asked to log in or register when you check out. Your cart is kept.</div>{% endif %}
+<table><tr><th>Product</th><th>Quantity (minimum)</th><th>Line total</th><th></th></tr>
+{% for i in items %}<tr><td><a href="{{ i.product.get_absolute_url }}">{{ i.product.name }}</a><br><span class="muted">{% money i.product.price_usd %} each</span></td>
+<td><form method="post" action="{% url 'orders:cart_add' i.product.pk %}">{% csrf_token %}<input type="number" name="qty" min="{{ i.product.moq }}" value="{{ i.qty }}" style="width:90px"> <button class="btn">Update</button></form> <span class="muted">min {{ i.product.moq }}</span></td>
+<td>{% money i.line %}</td><td><form method="post" action="{% url 'orders:cart_remove' i.product.pk %}">{% csrf_token %}<button class="btn ghost">Remove</button></form></td></tr>
+{% empty %}<tr><td colspan="4">Your cart is empty. <a href="{% url 'catalog:list' %}">Browse the catalog</a></td></tr>{% endfor %}</table>
+{% if items %}<p class="right"><b>Goods subtotal: {% money subtotal %}</b><br><span class="muted">Freight is added at checkout. Final amounts are billed in USD (${{ subtotal }}).</span></p>
+<p class="right"><a class="btn ghost" href="{% url 'catalog:list' %}">Continue shopping</a> <a class="btn" href="{% url 'orders:checkout' %}">Proceed to checkout</a></p>{% endif %}{% endblock %}

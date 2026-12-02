@@ -1,0 +1,25 @@
+{% extends "layouts/base_public.html" %}
+{% block title %}Order {{ o.number }} | Sellonx{% endblock %}
+{% block content %}
+<div style="margin-top:28px"><span class="eyebrow">Thank you for your order</span>
+<h1 style="font-size:2.4rem">Order {{ o.number }}</h1></div>
+{% if o.status == "CANCELLED" %}<div class="alert error">This order was cancelled.</div>
+{% else %}<div class="track">{% for s in steps %}<div class="tstep {% if s.done %}done{% endif %} {% if s.current %}now{% endif %}"><i></i><span>{{ s.label }}</span></div>{% endfor %}</div>{% endif %}
+<div class="odetail">
+  <div>
+    <table><tr><th>SKU</th><th>Product</th><th>Qty</th><th>Unit</th><th>Total</th></tr>
+    {% for i in o.items.all %}<tr><td>{{ i.sku }}</td><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>${{ i.unit_price }}</td><td>${{ i.line_total }}</td></tr>{% endfor %}</table>
+    <p class="right">Subtotal: ${{ o.subtotal }}<br>Freight ({{ o.get_shipping_method_display }}): ${{ o.shipping_cost }}<br><b>Total: ${{ o.total }} USD</b></p>
+  </div>
+  <aside class="panelbox">
+    <h3>Ship to</h3><p>{{ o.full_name }} {{ o.company }}<br>{{ o.line1 }} {{ o.line2 }}<br>{{ o.city }} {{ o.state }} {{ o.postal_code }}<br>{{ o.get_country_display }}<br>{{ o.phone }}</p>
+    <h3>Payment: {{ o.get_payment_mode_display }}</h3>
+    {% if o.payment_mode == "TT" or o.payment_mode == "ADV" %}<p>Please pay the invoice total by bank transfer. Quote <b>{{ o.invoice.number }}</b> as the reference.</p>
+      {% if site.bank_details %}<p class="muted">{{ site.bank_details|linebreaksbr }}</p>{% endif %}
+    {% elif o.payment_mode == "LC" %}<p>Please arrange a letter of credit for the invoice total. We will contact you to confirm the details.</p>
+    {% else %}<p>We will email you a secure payment link shortly.</p>{% endif %}
+    {% if o.invoice %}<a class="btn" href="{% url 'billing:invoice' o.invoice.pk %}">View / print invoice</a>{% endif %}
+  </aside>
+</div>
+<p><a href="{% url 'orders:mine' %}">&larr; All my orders</a></p>
+{% endblock %}
